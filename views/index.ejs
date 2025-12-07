@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Gerenciamento Escolar</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+    h1 { color: #333; }
+    .nav { background: #333; padding: 15px; margin: -20px -20px 20px -20px; }
+    .nav a { color: white; text-decoration: none; margin-right: 20px; font-weight: bold; }
+    .card { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .ws-status { padding: 10px; border-radius: 5px; margin: 10px 0; }
+    .connected { background-color: #d4edda; color: #155724; }
+    .disconnected { background-color: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <a href="/">Home</a>
+    <a href="/alunos">Alunos</a>
+    <a href="/professores">Professores</a>
+  </div>
+
+  <h1>Sistema de Gerenciamento Escolar</h1>
+  
+  <div class="card">
+    <h2>Bem-vindo!</h2>
+    <p>Este é o sistema de gerenciamento escolar desenvolvido com React + TypeScript no frontend e Node.js no backend.</p>
+  </div>
+
+  <div class="card">
+    <h3>WebSocket Status</h3>
+    <div id="ws-status" class="ws-status disconnected">Desconectado</div>
+    <div id="ws-messages"></div>
+  </div>
+
+  <div class="card">
+    <h3>Funcionalidades</h3>
+    <ul>
+      <li>Gerenciamento de Alunos (CRUD completo)</li>
+      <li>Gerenciamento de Professores (CRUD completo)</li>
+      <li>Comunicação em tempo real via WebSocket</li>
+      <li>Interface React com TypeScript</li>
+    </ul>
+  </div>
+
+  <script>
+    const ws = new WebSocket('ws://localhost:8080/ws');
+    const statusDiv = document.getElementById('ws-status');
+    const messagesDiv = document.getElementById('ws-messages');
+
+    ws.onopen = () => {
+      statusDiv.textContent = 'Conectado';
+      statusDiv.className = 'ws-status connected';
+    };
+
+    ws.onclose = () => {
+      statusDiv.textContent = 'Desconectado';
+      statusDiv.className = 'ws-status disconnected';
+    };
+
+    ws.onmessage = (event) => {
+      const msg = document.createElement('p');
+      msg.textContent = 'Mensagem recebida: ' + event.data;
+      messagesDiv.appendChild(msg);
+    };
+  </script>
+</body>
+</html>
